@@ -4,6 +4,7 @@ import hmac
 from datetime import datetime
 
 import pyotp
+from pyotp.totp import TOTP
 
 from app.auth.tokens import hash_code, new_code
 
@@ -18,7 +19,7 @@ def new_secret() -> str:
 
 def provisioning_uri(secret: str, *, email: str) -> str:
     """The otpauth:// link an authenticator app reads from the QR code."""
-    totp = pyotp.TOTP(secret)
+    totp = TOTP(secret)
     # pyotp leaves the method's **kwargs untyped.
     uri: str = totp.provisioning_uri(name=email, issuer_name=ISSUER)  # pyright: ignore[reportUnknownMemberType]
     return uri
@@ -34,7 +35,7 @@ def matching_step(
     code = code.strip().replace(" ", "")
     if len(code) != 6 or not code.isdigit():
         return None
-    totp = pyotp.TOTP(secret)
+    totp = TOTP(secret)
     current = totp.timecode(at)
     for step in (current - 1, current, current + 1):
         if last_step is not None and step <= last_step:

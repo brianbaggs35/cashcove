@@ -5,8 +5,8 @@ from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import httpx2 as httpx
-import pyotp
 from fastapi.testclient import TestClient
+from pyotp.totp import TOTP
 from sqlalchemy.orm import Session
 
 from app.auth.deps import CSRF_HEADER
@@ -65,7 +65,7 @@ def sign_in(
 
 def totp_code(secret: str, steps_ahead: int = 0) -> str:
     """The code an authenticator app shows now, or that many 30-second steps later."""
-    return pyotp.TOTP(secret).at(datetime.now(UTC) + timedelta(seconds=30 * steps_ahead))
+    return TOTP(secret).at(datetime.now(UTC) + timedelta(seconds=30 * steps_ahead))
 
 
 def error(response: httpx.Response) -> str:

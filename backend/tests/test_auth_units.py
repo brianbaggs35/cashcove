@@ -3,9 +3,9 @@
 from datetime import UTC, datetime, timedelta, timezone
 from pathlib import Path
 
-import pyotp
 import pytest
 from pydantic import SecretStr
+from pyotp.totp import TOTP
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
@@ -102,7 +102,7 @@ def test_totp_codes_allow_a_little_clock_drift() -> None:
     secret = totp.new_secret()
     now = datetime(2026, 9, 25, 12, 0, 15, tzinfo=UTC)
     step = int(now.timestamp()) // 30
-    code_for = pyotp.TOTP(secret).at
+    code_for = TOTP(secret).at
     assert totp.matching_step(secret, code_for(now), at=now) == step
     assert totp.matching_step(secret, code_for(now - timedelta(seconds=30)), at=now) == step - 1
     assert totp.matching_step(secret, code_for(now + timedelta(seconds=30)), at=now) == step + 1
@@ -118,7 +118,7 @@ def test_totp_codes_cannot_be_replayed() -> None:
     secret = totp.new_secret()
     now = datetime(2026, 9, 25, 12, 0, 15, tzinfo=UTC)
     step = int(now.timestamp()) // 30
-    code = pyotp.TOTP(secret).at(now)
+    code = TOTP(secret).at(now)
     assert totp.matching_step(secret, code, at=now, last_step=step) is None
     assert totp.matching_step(secret, code, at=now, last_step=step - 1) == step
 
