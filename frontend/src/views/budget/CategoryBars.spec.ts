@@ -32,9 +32,8 @@ describe('CategoryBars', () => {
       ['Uncategorized', '$100.00', '20%'],
     ])
     expect(rows[0]!.find('.category-bars__bar').attributes('style')).toContain('width: 100%')
-    expect(rows[1]!.find('.category-bars__bar').attributes('style')).toContain(
-      'width: 33.33333333333333%',
-    )
+    // jsdom writes a long fraction back rounded, as a browser may.
+    expect(rows[1]!.find('.category-bars__bar').attributes('style')).toMatch(/width: 33\.33\d*%/)
   })
 
   it('counts the categories past the first six together', async () => {
