@@ -18,6 +18,14 @@ and give it a version and a date when you cut a release (see Releases in the
 - Updated filelock to 4.5.3, which fixes the vulnerabilities `pip-audit` reported in 4.2.8, and
   took the web app's lockfile to the fixed releases of cross-spawn, ws, glob and minimatch, so both
   dependency audits pass again.
+- Updated every other backend package to its latest release, including FastAPI 0.168.0, Starlette
+  1.10.0, Pydantic 2.14.4, SQLAlchemy 2.1.10, Alembic 1.20.1, Psycopg 3.3.10, Uvicorn 0.56.0,
+  httpx2 2.18.1, pwdlib 0.4.2, pyotp 2.12.5, email-validator 2.4.0, cryptography 51.0.1 and
+  pypdf 7.3.1, and the development tools (pytest 9.2.0, Ruff 0.17.7, mypy 2.4.1, coverage 7.18.0).
+- Updated every web app package except TypeScript, which stays on version 6, to its latest
+  release, including Vue 3.5.47, Vue Router 5.7.1, Vuetify 4.4.0, Vite 8.4.2, Vitest 5.1.2,
+  ESLint 10.17.0, Prettier 3.10.2, Playwright 1.66.0 and jsdom 31.3.0.
+- Updated uv in the Docker image to 0.13.15.
 
 ## 0.3.2 - 2026-11-23
 
