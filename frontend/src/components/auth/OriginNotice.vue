@@ -19,8 +19,8 @@ const here = computed(() => `${auth.origin}${window.location.pathname}${window.l
     class="origin-notice"
     data-test="origin-notice"
   >
-    Cashcove is set up for <strong>{{ auth.origin }}</strong
-    >. Open it there to sign in and make changes.
+    Cashcove is set up for <strong>{{ auth.origin }}</strong>. Open it there to sign in and make
+    changes.
     <template #append>
       <v-btn :href="here" :append-icon="ExternalLink" variant="text" size="small">Open</v-btn>
     </template>

@@ -92,13 +92,12 @@ watch(remaining, async (seconds, before) => {
     <p class="text-body-medium mb-0" data-test="session-timeout-text">
       <template v-if="endsForGood">
         For your security, sessions last a limited time. You'll be signed out in
-        <strong class="tabular-nums">{{ formatCountdown(remaining) }}</strong
-        >. Save anything you're working on, then sign in again.
+        <strong class="tabular-nums">{{ formatCountdown(remaining) }}</strong>. Save anything you're
+        working on, then sign in again.
       </template>
       <template v-else>
         For your security, Cashcove signs you out after a while without activity. You'll be signed
-        out in <strong class="tabular-nums">{{ formatCountdown(remaining) }}</strong
-        >.
+        out in <strong class="tabular-nums">{{ formatCountdown(remaining) }}</strong>.
       </template>
     </p>
     <template #actions>
