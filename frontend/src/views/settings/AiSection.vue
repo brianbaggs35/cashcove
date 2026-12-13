@@ -291,8 +291,7 @@ onMounted(async () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     data-test="ai-key-link"
-                    >{{ info.key_url }}</a
-                  >. It stays on the server, and is never shown here again.
+                    >{{ info.key_url }}</a>. It stays on the server, and is never shown here again.
                 </p>
               </v-col>
 

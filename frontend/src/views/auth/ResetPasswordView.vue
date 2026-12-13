@@ -65,8 +65,8 @@ onMounted(async () => {
       </v-avatar>
       <h1 class="text-headline-medium font-weight-bold mb-2">Choose a new password</h1>
       <p class="text-body-large text-medium-emphasis mb-8">
-        For <strong data-test="reset-email">{{ reset.email }}</strong
-        >. Once it's changed, you'll be signed out everywhere and can sign in with the new one.
+        For <strong data-test="reset-email">{{ reset.email }}</strong>. Once it's changed, you'll be
+        signed out everywhere and can sign in with the new one.
       </p>
       <v-form @submit.prevent="saving.run(reset.email)">
         <UsernameHint :email="reset.email" />

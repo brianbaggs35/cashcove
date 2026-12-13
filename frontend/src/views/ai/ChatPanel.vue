@@ -499,8 +499,7 @@ watch(
 
       <div v-if="deleteTarget" data-test="chat-history-confirm">
         <p class="text-body-medium mb-1">
-          Delete <strong>{{ deleteTarget.title }}</strong
-          >?
+          Delete <strong>{{ deleteTarget.title }}</strong>?
         </p>
         <p class="text-body-small text-medium-emphasis mb-0">
           This permanently removes the saved conversation and can't be undone. Any changes you

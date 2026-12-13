@@ -280,8 +280,8 @@ onMounted(() => {
         <v-card-text class="pa-5">
           <h2 class="text-title-medium font-weight-bold ma-0 mb-2">How the cost is worked out</h2>
           <p v-if="model" class="text-body-medium mb-2" data-test="usage-model">
-            You’re using <strong>{{ model.name }}</strong
-            ><template v-if="model.price">, at {{ model.price }}</template
+            You’re using <strong>{{ model.name }}</strong><template v-if="model.price"
+              >, at {{ model.price }}</template
             >.
           </p>
           <p v-else-if="free" class="text-body-medium mb-2" data-test="usage-free-note">
