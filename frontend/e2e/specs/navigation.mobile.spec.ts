@@ -16,7 +16,8 @@ test.describe('Mobile navigation and layout', () => {
 
     await shell.showMenu()
     await expect(drawer).toBeVisible()
-    expect((await drawer.boundingBox())?.x).toBe(0)
+    // Visible as soon as it starts sliding in, so wait for it to come to rest against the edge.
+    await expect.poll(async () => (await drawer.boundingBox())?.x).toBe(0)
     await drawer.getByRole('link', { name: 'Accounts' }).click()
 
     await expect(page.getByRole('heading', { level: 1, name: 'Accounts' })).toBeVisible()
