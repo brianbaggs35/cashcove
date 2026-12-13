@@ -13,6 +13,12 @@ and give it a version and a date when you cut a release (see Releases in the
 - Cashcove is now version 0.3.3: **Settings > System** reports it for a build from source, and the
   API, the web app and their lockfiles all carry it.
 
+### Dependency Updates
+
+- Updated filelock to 4.5.3, which fixes the vulnerabilities `pip-audit` reported in 4.2.8, and
+  took the web app's lockfile to the fixed releases of cross-spawn, ws, glob and minimatch, so both
+  dependency audits pass again.
+
 ## 0.3.2 - 2026-11-23
 
 ### Added
