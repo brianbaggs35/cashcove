@@ -64,7 +64,7 @@ describe('CashFlowChart', () => {
 
     await months[0]!.trigger('focus')
     expect(find('cash-flow-tip').text()).toContain('April 2026')
-    expect(find('cash-flow-tip').attributes('style')).toContain('translateX(0)')
+    expect(find('cash-flow-tip').attributes('style')).toMatch(/translateX\(0(px)?\)/)
     // Which the screen readers have, in each month's name.
     expect(find('cash-flow-tip').attributes('aria-hidden')).toBe('true')
 

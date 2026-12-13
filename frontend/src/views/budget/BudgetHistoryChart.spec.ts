@@ -117,7 +117,7 @@ describe('BudgetHistoryChart', () => {
     const { find, periodsShown } = await render(months(6))
 
     await periodsShown()[0]!.trigger('pointerenter')
-    expect(find('history-tip').attributes('style')).toContain('translateX(0)')
+    expect(find('history-tip').attributes('style')).toMatch(/translateX\(0(px)?\)/)
     await periodsShown()[3]!.trigger('pointerenter')
     expect(find('history-tip').attributes('style')).toContain('translateX(-50%)')
     await periodsShown()[5]!.trigger('pointerenter')

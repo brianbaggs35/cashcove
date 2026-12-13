@@ -53,9 +53,12 @@ describe('StatementProgress', () => {
 
   it('stops counting when it goes away', () => {
     const wrapper = render()
+    // jsdom queues a task or two of its own when Vuetify adds its styles, so count what the
+    // component added: its one-second tick.
+    const running = vi.getTimerCount()
 
     wrapper.unmount()
 
-    expect(vi.getTimerCount()).toBe(0)
+    expect(vi.getTimerCount()).toBe(running - 1)
   })
 })

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ChartPie } from '@lucide/vue'
 import { computed } from 'vue'
-import { VPie } from 'vuetify/labs/VPie'
+import { VPie } from 'vuetify/components/VPie'
 
 import type { CategoryTotal } from '@/api/budget'
 import ChartFrame from '@/components/ui/ChartFrame.vue'

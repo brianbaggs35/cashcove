@@ -1,4 +1,4 @@
-import { VPie } from 'vuetify/labs/VPie'
+import { VPie } from 'vuetify/components/VPie'
 
 import type { CategoryTotal } from '@/api/budget'
 import { makeDashboard } from '@/test/dashboard'

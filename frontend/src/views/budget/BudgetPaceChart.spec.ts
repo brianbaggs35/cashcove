@@ -104,7 +104,7 @@ describe('BudgetPaceChart', () => {
     )
 
     await pointAt(0)
-    expect(find('pace-tip').attributes('style')).toContain('translateX(0)')
+    expect(find('pace-tip').attributes('style')).toMatch(/translateX\(0(px)?\)/)
     await pointAt(10)
     expect(find('pace-tip').attributes('style')).toContain('translateX(-50%)')
     await past.pointAt(29)
