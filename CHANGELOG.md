@@ -8,6 +8,14 @@ and give it a version and a date when you cut a release (see Releases in the
 
 ## 0.3.4
 
+### Added
+
+- **Get and renew certificates with IONOS DNS.** `scripts/renew-cert.sh` (or `make cert`) uses
+  certbot and your IONOS API key to get a Let's Encrypt certificate for `CASHCOVE_SERVER_NAME`, or
+  renew it, puts it in `./certs` and restarts Cashcove when it has a new one. `--dry-run` checks the
+  key and DNS without changing anything, and it can run every day from cron. See
+  [docs/certificates.md](docs/certificates.md).
+
 ### Changed
 
 - Cashcove is now version 0.3.4: **Settings > System** reports it for a build from source, and the
