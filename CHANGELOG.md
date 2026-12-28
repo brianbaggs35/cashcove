@@ -6,7 +6,14 @@ What changed in each release of Cashcove, newest first. The format follows
 and give it a version and a date when you cut a release (see Releases in the
 [README](README.md)).
 
-## 0.3.3
+## 0.3.4
+
+### Changed
+
+- Cashcove is now version 0.3.4: **Settings > System** reports it for a build from source, and the
+  API, the web app and their lockfiles all carry it.
+
+## 0.3.3 - 2026-12-14
 
 ### Changed
 
