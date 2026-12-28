@@ -14,5 +14,6 @@
 .git
 .env
 certs
+.letsencrypt
 data
 backups

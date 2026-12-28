@@ -20,7 +20,7 @@ TEST_DB_PORT ?= 55432
 
 .DEFAULT_GOAL := help
 .PHONY: help up pull down restart rebuild logs ps shell psql backup secret-key \
-	setup-code reset-link turn-off-2fa dev dev-down dev-logs \
+	setup-code reset-link turn-off-2fa cert dev dev-down dev-logs \
 	install test test-backend test-frontend e2e e2e-up e2e-down e2e-ui e2e-report e2e-logs \
 	lint lint-backend lint-frontend lint-infra format audit scan scan-source scan-image clean
 
@@ -78,6 +78,9 @@ reset-link: ## Print a password reset link: make reset-link EMAIL=you@example.co
 turn-off-2fa: ## Turn off authenticator codes: make turn-off-2fa EMAIL=you@example.com
 	$(if $(EMAIL),,$(error Say whose account, e.g. make turn-off-2fa EMAIL=you@example.com))
 	$(COMPOSE) exec -u cashcove -w /app/backend cashcove python -m app.cli turn-off-2fa '$(EMAIL)'
+
+cert: ## Get or renew the certificate with IONOS DNS (docs/certificates.md), e.g. ARGS=--dry-run
+	./scripts/renew-cert.sh $(ARGS)
 
 ## ---- Develop -------------------------------------------------------------------
 dev: ## Run the dev container with live reload (Vite + API)
@@ -138,10 +141,10 @@ lint-backend: ## ruff, pyright, mypy and bandit (API and container scripts)
 lint-frontend: ## ESLint, Prettier and vue-tsc
 	$(FRONTEND) npm run lint && npm run format:check && npm run typecheck
 
-lint-infra: ## hadolint, ShellCheck and actionlint (Dockerfile, scripts, CI workflows)
-	docker run --rm -v "$(CURDIR):/work:ro" -w /work $(HADOLINT_IMAGE) hadolint Dockerfile
+lint-infra: ## hadolint, ShellCheck and actionlint (Dockerfiles, scripts, CI workflows)
+	docker run --rm -v "$(CURDIR):/work:ro" -w /work $(HADOLINT_IMAGE) hadolint Dockerfile docker/certbot/Dockerfile
 	docker run --rm -v "$(CURDIR):/mnt:ro" $(SHELLCHECK_IMAGE) docker/entrypoint.sh docker/start-api.sh \
-		docker/apk-retry.sh docker/e2e/start-api.sh .github/scripts/smoke-test.sh
+		docker/apk-retry.sh docker/e2e/start-api.sh .github/scripts/smoke-test.sh scripts/renew-cert.sh
 	docker run --rm -v "$(CURDIR):/repo:ro" -w /repo $(ACTIONLINT_IMAGE) -color
 
 format: ## Auto-format backend and frontend code
@@ -158,9 +161,12 @@ scan-source: ## Trivy: vulnerable dependencies, leaked secrets and Dockerfile mi
 	$(TRIVY) -v "$(CURDIR):/src:ro" -w /src $(TRIVY_IMAGE) fs $(TRIVY_FLAGS) \
 		--scanners vuln,secret,misconfig --ignorefile .trivyignore.yaml .
 
-scan-image: ## Trivy: vulnerabilities in the built image's packages
+scan-image: ## Trivy: vulnerabilities in the built images' packages
 	$(TRIVY) -v /var/run/docker.sock:/var/run/docker.sock:ro $(TRIVY_IMAGE) image $(TRIVY_FLAGS) \
 		$${CASHCOVE_IMAGE:-cashcove}:$${CASHCOVE_VERSION:-latest}
+	docker build --pull --tag cashcove-certbot docker/certbot
+	$(TRIVY) -v /var/run/docker.sock:/var/run/docker.sock:ro $(TRIVY_IMAGE) image $(TRIVY_FLAGS) \
+		cashcove-certbot
 
 clean: ## Remove local build and test artifacts
 	rm -rf backend/.pytest_cache backend/.mypy_cache backend/.ruff_cache backend/.coverage \
