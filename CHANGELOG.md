@@ -13,6 +13,20 @@ and give it a version and a date when you cut a release (see Releases in the
 - Cashcove is now version 0.3.4: **Settings > System** reports it for a build from source, and the
   API, the web app and their lockfiles all carry it.
 
+### Dependency Updates
+
+- The Docker image and CI now build with Python 3.15 (from 3.14) and Node 26 LTS (from 24), with
+  uv 0.14.0. Postgres stays on 18, since a new major version can't open the data an older one
+  wrote.
+- Updated every backend package to its latest release, including FastAPI 0.169.1, Starlette 1.11.2,
+  Uvicorn 0.58.0, WebAuthn 3.1.0, pypdf 7.4.2, Psycopg 3.3.11, httpx2 2.18.2 and aiosmtplib 5.1.5,
+  and the development tools (mypy 2.5.0, Ruff 0.17.8, coverage 7.18.1).
+- Updated the web app's packages, including Vue 3.5.48, Vue Router 5.7.7, Vuetify 4.4.2, Vite 8.4.6,
+  Playwright 1.66.1 and the Inter font 6.0.1. TypeScript stays on version 6, and Sass on 1.x, since
+  Vite doesn't support Sass 2 yet.
+- Updated the GitHub Actions, including the SonarQube scan action to 9.0.0, and the linting and
+  scanning tools (Trivy 0.77.0, hadolint 2.18.0, ShellCheck 0.12.0).
+
 ### Security
 
 - The Docker image is built on a newer Wolfi base, which fixes two high-severity glibc
