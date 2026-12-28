@@ -24,6 +24,8 @@ and give it a version and a date when you cut a release (see Releases in the
 - Updated the web app's packages, including Vue 3.5.48, Vue Router 5.7.7, Vuetify 4.4.2, Vite 8.4.6,
   Playwright 1.66.1 and the Inter font 6.0.1. TypeScript stays on version 6, and Sass on 1.x, since
   Vite doesn't support Sass 2 yet.
+- Moved the test tools' copies of glob and minimatch to their fixed releases, which closes the
+  moderate advisories against them (both are only used in development).
 - Updated the GitHub Actions, including the SonarQube scan action to 9.0.0, and the linting and
   scanning tools (Trivy 0.77.0, hadolint 2.18.0, ShellCheck 0.12.0).
 
