@@ -104,7 +104,7 @@ test.describe('Cancelling and reactivating subscriptions and bills', () => {
     // says what it stops costing then.
     const dialog = page.getByRole('dialog')
     await expect(dialog.getByRole('heading', { level: 2 })).toHaveText('Cancel Streamflix?')
-    const ends = dialog.getByTestId('subscription-cancel-day').getByRole('textbox')
+    const ends = dialog.getByTestId('subscription-cancel-day').getByRole('combobox')
     await expect(ends).toHaveValue(typed(due))
     await expect(dialog.getByTestId('subscription-cancel-suggested')).toHaveAttribute(
       'aria-pressed',
@@ -193,7 +193,7 @@ test.describe('Cancelling and reactivating subscriptions and bills', () => {
     await page.getByTestId('show-reactivate').click()
     const dialog = page.getByRole('dialog')
     await expect(dialog.getByRole('heading', { level: 2 })).toHaveText('Reactivate Streamflix?')
-    const next = dialog.getByTestId('subscription-reactivate-day').getByRole('textbox')
+    const next = dialog.getByTestId('subscription-reactivate-day').getByRole('combobox')
     await expect(next).toHaveValue(typed(due))
     await expect(dialog.getByTestId('subscription-reactivate-cost')).toHaveText(
       'It counts toward what you pay again: about $14.99 a month, $179.88 a year.',
@@ -234,7 +234,7 @@ test.describe('Cancelling and reactivating subscriptions and bills', () => {
     await act(page, 'Streamflix', 'cancel')
     const dialog = page.getByRole('dialog')
     await dialog.getByTestId('subscription-cancel-today').click()
-    await expect(dialog.getByTestId('subscription-cancel-day').getByRole('textbox')).toHaveValue(
+    await expect(dialog.getByTestId('subscription-cancel-day').getByRole('combobox')).toHaveValue(
       typed(householdDate()),
     )
     await dialog.getByTestId('subscription-cancel-confirm').click()
@@ -253,7 +253,7 @@ test.describe('Cancelling and reactivating subscriptions and bills', () => {
     await act(page, 'Streamflix', 'reactivate')
     const reactivate = page.getByRole('dialog')
     await expect(
-      reactivate.getByTestId('subscription-reactivate-day').getByRole('textbox'),
+      reactivate.getByTestId('subscription-reactivate-day').getByRole('combobox'),
     ).toHaveValue(typed(due))
     await reactivate.getByTestId('subscription-reactivate-confirm').click()
     await expect(reactivate).toBeHidden()
@@ -300,7 +300,7 @@ test.describe('Cancelling and reactivating subscriptions and bills', () => {
     const dialog = page.getByRole('dialog')
     await expect(dialog.getByRole('heading', { level: 2 })).toHaveText('Reactivate Gym?')
     await expect(
-      dialog.getByTestId('subscription-reactivate-day').getByRole('textbox'),
+      dialog.getByTestId('subscription-reactivate-day').getByRole('combobox'),
     ).toHaveValue(typed(householdDate(4)))
     await expect(dialog.getByTestId('subscription-reactivate-suggested')).toHaveAttribute(
       'aria-pressed',
@@ -380,7 +380,7 @@ test.describe('Cancelling and reactivating subscriptions and bills', () => {
     // Moved, then taken away.
     await billsPage.goto()
     await billsPage.act('Town Water', 'edit')
-    await expect(billsPage.dialog.getByTestId('bill-ends-on').getByRole('textbox')).toHaveValue(
+    await expect(billsPage.dialog.getByTestId('bill-ends-on').getByRole('combobox')).toHaveValue(
       typed(ends),
     )
     await billsPage.fillIn({ endsOn: householdDate(90) })

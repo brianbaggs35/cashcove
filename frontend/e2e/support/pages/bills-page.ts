@@ -103,7 +103,7 @@ export class BillsPage {
   /** Types a day (YYYY-MM-DD) into one of the dialog's date fields, or an empty text to empty it. */
   private async typeDay(testId: string, day: string): Promise<void> {
     const [year, month, date] = day.split('-')
-    const input = this.dialog.getByTestId(`bill-${testId}`).getByRole('textbox')
+    const input = this.dialog.getByTestId(`bill-${testId}`).getByRole('combobox')
     await input.fill(day === '' ? '' : `${month}/${date}/${year}`)
     // Tab rather than Enter, which would save the dialog.
     await input.press('Tab')

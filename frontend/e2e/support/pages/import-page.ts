@@ -197,7 +197,7 @@ export class ImportPage {
       await field('amount').getByRole('textbox').fill(changes.amount)
     if (changes.date !== undefined) {
       // Enter would send the form before the rest is filled in.
-      const date = field('date').getByRole('textbox')
+      const date = field('date').getByRole('combobox')
       await date.fill(changes.date)
       await date.press('Tab')
     }

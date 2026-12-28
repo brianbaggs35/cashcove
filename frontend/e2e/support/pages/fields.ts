@@ -53,7 +53,7 @@ export async function choose(
 /** Types a date (YYYY-MM-DD) into a date field, in the baseline household's US format. */
 export async function typeDate(field: Locator, date: string): Promise<void> {
   const [year, month, day] = date.split('-')
-  const input = field.getByRole('textbox')
+  const input = field.getByRole('combobox')
   await input.fill(`${month}/${day}/${year}`)
   await input.press('Enter')
 }

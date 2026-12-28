@@ -83,9 +83,9 @@ test.describe('Subscriptions', () => {
     const [year, month, day] = dueDate.split('-')
     await dialog
       .getByTestId('subscription-due-date')
-      .getByRole('textbox')
+      .getByRole('combobox')
       .fill(`${month}/${day}/${year}`)
-    await dialog.getByTestId('subscription-due-date').getByRole('textbox').press('Tab')
+    await dialog.getByTestId('subscription-due-date').getByRole('combobox').press('Tab')
     await dialog.getByTestId('subscription-save').click()
     await expect(dialog).toBeHidden()
 
@@ -238,7 +238,7 @@ test.describe('Subscriptions', () => {
     await expect(dialog.getByTestId('subscription-amount')).toContainText('Estimated amount')
     await choose(dialog.getByTestId('subscription-account'), 'Everyday checking')
     const [year, month, day] = dateInHouseholdDays(10).split('-')
-    const due = dialog.getByTestId('subscription-due-date').getByRole('textbox')
+    const due = dialog.getByTestId('subscription-due-date').getByRole('combobox')
     await due.fill(`${month}/${day}/${year}`)
     await due.press('Tab')
     await expectAccessible(page, { include: '.v-overlay--active' })
