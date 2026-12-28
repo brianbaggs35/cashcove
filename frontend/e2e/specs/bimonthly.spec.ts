@@ -226,7 +226,7 @@ test.describe('Bi-monthly billing', () => {
     await dialog.getByTestId('subscription-amount').getByRole('textbox').fill('30.00')
     await choose(dialog.getByTestId('subscription-frequency'), 'Every two months')
     const [year, month, day] = householdDate(12).split('-')
-    const dueDate = dialog.getByTestId('subscription-due-date').getByRole('textbox')
+    const dueDate = dialog.getByTestId('subscription-due-date').getByRole('combobox')
     await dueDate.fill(`${month}/${day}/${year}`)
     // Tab rather than Enter, which would save the dialog.
     await dueDate.press('Tab')
