@@ -6,9 +6,10 @@
 # compilers out of the final image.
 
 # Chainguard's free tier only publishes wolfi-base as :latest, so builds pin the digest that
-# :latest had when this line was last updated, to stay reproducible. `apk upgrade` below still
-# pulls the newest package fixes.
-ARG WOLFI_BASE=cgr.dev/chainguard/wolfi-base@sha256:fac38d12efdb4bf43ac9e599a31db10a27ad5dd71e5f1618790962eda8d66180
+# :latest had when this line was last updated, to stay reproducible. The base pins the exact
+# versions of its own packages (glibc among them), so fixes for those arrive with a new digest;
+# `apk upgrade` below covers only what the base leaves unpinned.
+ARG WOLFI_BASE=cgr.dev/chainguard/wolfi-base@sha256:0832f44406b8c9adac5783a829e2cae1daa7a7f32f56e61135f13151995385fc
 ARG PYTHON_VERSION=3.14
 ARG NODE_VERSION=24
 ARG POSTGRES_VERSION=18

@@ -13,6 +13,11 @@ and give it a version and a date when you cut a release (see Releases in the
 - Cashcove is now version 0.3.4: **Settings > System** reports it for a build from source, and the
   API, the web app and their lockfiles all carry it.
 
+### Security
+
+- The Docker image is built on a newer Wolfi base, which fixes two high-severity glibc
+  vulnerabilities (CVE-2026-136270 and CVE-2026-146838).
+
 ## 0.3.3 - 2026-12-14
 
 ### Changed
