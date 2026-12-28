@@ -1,0 +1,4 @@
+# The IONOS DNS plugin for certbot (https://github.com/helgeerbe/certbot-dns-ionos), pinned to
+# one release by its hash. Installed with --no-deps: certbot's image already has what it needs.
+certbot-dns-ionos==2024.11.9 \
+    --hash=sha256:333be82806ae28a02c979baa8eb0bbc4862ad26549f60685468fadbf1fe3609e
