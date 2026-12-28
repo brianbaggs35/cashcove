@@ -12,7 +12,8 @@ FROM certbot/certbot@sha256:413b8d8eecba42541b89c2e0fa9bcc858ac110447371a7f4fd79
 ARG APK_REFRESH=""
 RUN --mount=type=bind,source=requirements.txt,target=/requirements.txt \
     echo "apk refresh: ${APK_REFRESH:-none}" && apk upgrade --no-cache \
-    && pip install --no-cache-dir --no-deps --require-hashes -r /requirements.txt \
+    && pip install --no-cache-dir --no-deps --only-binary :all: --require-hashes \
+        -r /requirements.txt \
     && pip uninstall --yes pip
 
 # The script runs it as the person who started it, so the files it writes are theirs.

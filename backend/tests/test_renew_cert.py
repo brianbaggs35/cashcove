@@ -12,7 +12,6 @@ import shutil
 import stat
 import subprocess
 import sys
-from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -102,7 +101,7 @@ class Cashcove:
 
 
 @pytest.fixture
-def cashcove(tmp_path: Path) -> Iterator[Cashcove]:
+def cashcove(tmp_path: Path) -> Cashcove:
     home = tmp_path / "cashcove"
     (home / "scripts").mkdir(parents=True)
     (home / "certs").mkdir()
@@ -116,7 +115,7 @@ def cashcove(tmp_path: Path) -> Iterator[Cashcove]:
     cashcove = Cashcove(home, stand_in)
     cashcove.issues("first")
     cashcove.serving("self-signed\n")
-    yield cashcove
+    return cashcove
 
 
 def option(args: list[str], name: str) -> str:
