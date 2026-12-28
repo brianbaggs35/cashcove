@@ -8,7 +8,7 @@ web app, managed by supervisord. One `make up` brings the whole thing online.
 | Layer    | Stack                                                                   |
 | -------- | ----------------------------------------------------------------------- |
 | Web app  | Vue 3.5, Vuetify 4, TypeScript 6, Vite 8, Pinia, Vue Router, Lucide     |
-| API      | Python 3.14, FastAPI, SQLAlchemy 2.1, Alembic, Pydantic 2               |
+| API      | Python 3.15, FastAPI, SQLAlchemy 2.1, Alembic, Pydantic 2               |
 | Sign-in  | Argon2id passwords, passkeys, authenticator codes, server-side sessions |
 | Database | PostgreSQL 18, on a unix socket only, peer auth, no password to leak    |
 | Edge     | nginx mainline, TLS 1.3 only, HSTS, strict CSP (allows Plaid Link only) |

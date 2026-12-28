@@ -10,10 +10,10 @@
 # versions of its own packages (glibc among them), so fixes for those arrive with a new digest;
 # `apk upgrade` below covers only what the base leaves unpinned.
 ARG WOLFI_BASE=cgr.dev/chainguard/wolfi-base@sha256:0832f44406b8c9adac5783a829e2cae1daa7a7f32f56e61135f13151995385fc
-ARG PYTHON_VERSION=3.14
-ARG NODE_VERSION=24
+ARG PYTHON_VERSION=3.15
+ARG NODE_VERSION=26
 ARG POSTGRES_VERSION=18
-ARG UV_VERSION=0.13.15
+ARG UV_VERSION=0.14.0
 ARG SUPERVISOR_VERSION=4.3.0
 
 # Every apk call goes through docker/apk-retry.sh: a package download that stalls on a CI
