@@ -51,22 +51,19 @@ shown as it was, and an admin changes it from the transaction's details.
 1. Point a DNS record (for example `cashcove.example.com`) at the private IP of the machine
    running Cashcove, and set `CASHCOVE_SERVER_NAME` to exactly that name in `.env`. Passkeys
    are tied to it, so they only work when Cashcove is opened at that address.
-2. Get a certificate for that name. Let's Encrypt can't reach a private IP, so use a DNS
-   challenge. With DNS at IONOS, create an API key at
-   [developer.hosting.ionos.com](https://developer.hosting.ionos.com/docs/getstarted) and run
-   [lego](https://go-acme.github.io/lego/), which supports IONOS directly:
+2. Get a certificate for that name. Let's Encrypt can't reach a private IP, so it's proved with a
+   DNS record. With DNS at IONOS, `scripts/renew-cert.sh` does it with certbot and your IONOS API
+   key, puts the certificate in `./certs` and restarts Cashcove:
 
    ```sh
-   IONOS_API_KEY='<prefix>.<secret>' lego run --accept-tos --email you@example.com \
-     --dns ionos --domains cashcove.example.com
-   cp .lego/certificates/cashcove.example.com.crt certs/fullchain.pem
-   cp .lego/certificates/cashcove.example.com.key certs/privkey.pem
+   ./scripts/renew-cert.sh --dry-run   # checks your key and DNS; changes nothing
+   ./scripts/renew-cert.sh             # or: make cert
    ```
 
-   Any ACME client with a DNS challenge for your provider works the same way.
-
-3. Run `make restart`. Repeat the same steps from a scheduled job to renew: `lego run`
-   renews the certificate when it's close to expiring.
+3. Run it every day from cron so the certificate renews itself. [docs/certificates.md](docs/certificates.md)
+   has the steps, including what to do when a certificate has expired. With another DNS provider, use
+   any ACME client with a DNS challenge for it, put the certificate and key in `./certs` as
+   `fullchain.pem` and `privkey.pem`, and run `make restart`.
 
 Without a certificate in `./certs`, Cashcove generates a self-signed one for
 `CASHCOVE_SERVER_NAME`, and your browser will ask you to trust it.
@@ -608,7 +605,7 @@ make test     # pytest (on a throwaway Postgres in Docker) + vitest (99% minimum
 make e2e      # Playwright end-to-end tests against a test server built from the image
 make lint     # ruff, pyright, mypy, bandit, ESLint, Prettier, vue-tsc, hadolint, ShellCheck, actionlint
 make audit    # pip-audit and npm audit
-make scan     # Trivy on the source, dependencies, Dockerfile and built image
+make scan     # Trivy on the source, dependencies, Dockerfiles and built images
 ```
 
 Every pull request runs the same checks in GitHub Actions (`.github/workflows/ci.yml`):
@@ -616,7 +613,7 @@ the **Backend** and **Frontend** jobs run the linters, type checkers, dependency
 tests with a 99% minimum and 100% coverage target; the **Container** job scans with Trivy, builds the image, starts
 it with `docker compose`, goes through the setup wizard in a browser, signs in and opens
 every tab, and smoke-tests TLS, the API, sign-in, the redirect and the security headers,
-before and after a restart; the **End-to-end** job runs the Playwright tests; and the
+before and after a restart, and builds and scans the certificate script's certbot image; the **End-to-end** job runs the Playwright tests; and the
 **SonarQube** job holds the code to SonarQube's quality gate and fails a pull request with
 any open issue.
 
@@ -670,7 +667,9 @@ Until the secret exists, the job skips the analysis.
 ```
 backend/     FastAPI app (app/), Alembic migrations, pytest suite, e2e test harness (e2e/)
 frontend/    Vue + Vuetify app (src/), vitest suite, Playwright tests (e2e/)
-docker/      entrypoint, nginx templates, supervisord programs, healthcheck, e2e image files
+docker/      entrypoint, nginx templates, supervisord programs, healthcheck, e2e and certbot images
+docs/        how to get and renew certificates
+scripts/     the certificate script
 .github/     CI and release workflows, the container smoke test
 Dockerfile   frontend build, backend build, runtime, dev and e2e stages
 ```
