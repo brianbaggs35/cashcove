@@ -295,6 +295,32 @@ jobs:
             exit 1
           fi
 
+      # The image scripts/renew-cert.sh builds to get certificates, so a broken plugin or a new
+      # vulnerability is found here rather than on the day the certificate needs renewing.
+      - name: Build the certificate image
+        env:
+          APK_REFRESH: ${{ steps.date.outputs.today }}
+        run: docker build --build-arg "APK_REFRESH=$APK_REFRESH" --tag cashcove-certbot docker/certbot
+
+      - name: Check certbot has the IONOS plugin
+        run: |
+          docker run --rm cashcove-certbot plugins --config-dir /tmp/config --work-dir /tmp/work \
+            --logs-dir /tmp/logs | tee plugins.txt
+          grep -qF '* dns-ionos' plugins.txt
+
+      - name: Trivy scan of the certificate image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          version: v0.77.0
+          skip-setup-trivy: true
+          scan-type: image
+          image-ref: cashcove-certbot
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          format: table
+          exit-code: "1"
+
       # For the browser test below, which uses the image as someone would.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
